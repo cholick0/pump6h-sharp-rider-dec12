@@ -23,7 +23,7 @@ const ENTRY_STAKE = 0.15 * SOL;
 const ADD_STAKE = 0.2 * SOL;
 const PROBE_STAKE = 0.02 * SOL;
 const STAKE_CAP = 0.8 * SOL;
-const SURGE_STAKE_CAP = 2.0 * SOL;
+const SURGE_STAKE_CAP = 2.08 * SOL;
 const EXPOSURE_CAP = 6 * SOL;
 const BUY_SLIPPAGE_BPS = 2_500;
 const SELL_SLIPPAGE_BPS = 10_000;
@@ -210,7 +210,7 @@ await runBot({
       if (held > 250 && value < cost * 1.05) { sellAll(false); continue; } // stale
       if (held > 1200 && value < cost * 1.3) { sellAll(false); continue; } // time exit, runners exempt
 
-      if (!meta.banked && value >= cost * 1.2 && room()) {
+      if (!meta.banked && value >= cost * 1.18 && room()) {
         const part = (holding.token_amount * 35n) / 100n;
         if (part > 0n) {
           orders.push({ side: 'sell', mint, token_amount: part, max_slippage_bps: SELL_SLIPPAGE_BPS });
@@ -223,7 +223,7 @@ await runBot({
       // Pyramid into strength while fresh money still flows in.
       if (
         meta.adds < 6 && cost < meta.stakeCap && !pendingSide(state, mint, 'buy') &&
-        coin.price >= meta.lastAddPrice * 1.04 && room()
+        coin.price >= meta.lastAddPrice * 1.03 && room()
       ) {
         const flow = windowStats(coin, now, 6);
         const cap = Number(state.maxBuyLamports(mint));
