@@ -259,20 +259,20 @@ await runBot({
         if (metas.has(mint) || coin.blacklisted || coin.creatorSold) continue;
         if (coin.entries >= 2 || now < coin.cooldownUntil) continue;
         const age = now - coin.bornSlot;
-        if (age < 15 || age > 5000) continue;
+        if (age < 20 || age > 4000) continue;
         if (coin.createPrice <= 0 || coin.price <= 0) continue;
         const peakMult = coin.peakPrice / coin.createPrice;
         const nowMult = coin.price / coin.createPrice;
         const dip = 1 - coin.price / coin.peakPrice;
-        if (peakMult < 3 || nowMult < 1.8 || dip < 0.18 || dip > 0.38) continue;
+        if (peakMult < 3.2 || nowMult < 1.8 || dip < 0.2 || dip > 0.35) continue;
         const reserves = Number(curve.real_quote_reserves) / SOL;
-        if (reserves < 4 || reserves > 90) continue;
-        const flow6 = windowStats(coin, now, 6);
-        const flow25 = windowStats(coin, now, 25);
-        if (flow6.net < 0.7) continue;
+        if (reserves < 5 || reserves > 80) continue;
+        const flow6 = windowStats(coin, now, 5);
+        const flow25 = windowStats(coin, now, 20);
+        if (flow6.net < 0.8) continue;
         if (flow25.distinctBuyers < 4) continue;
-        if (flow25.buySol <= 0 || flow25.sellSol / flow25.buySol > 0.55) continue;
-        if (flow25.topShare > 0.65) continue;
+        if (flow25.buySol <= 0 || flow25.sellSol / flow25.buySol > 0.5) continue;
+        if (flow25.topShare > 0.6) continue;
         const surge = flow6.net >= 5 || reserves >= 25;
         candidates.push({ coin, score: flow6.net / Math.max(reserves, 1), surge });
       }
