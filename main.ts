@@ -5,7 +5,7 @@
 // completion. Chasing the first vertical candle means buying the top, and
 // cutting winners early forfeits the only payoff that covers the many small
 // losses. So this bot only buys a coin that has already proven demand — it
-// ran to at least 3x its create price — then pulled back 18-38% from that
+// ran to at least 3.2x its create price — then pulled back 20-35% from that
 // peak while fresh money is still flowing in from several distinct buyers.
 // It starts small (0.15 SOL), pyramids into strength in 0.2 SOL steps while
 // inflow stays positive, banks 35% at +20%, and then lets the rest ride:
@@ -22,7 +22,7 @@ const SOL = 1_000_000_000;
 const ENTRY_STAKE = 0.15 * SOL;
 const ADD_STAKE = 0.2 * SOL;
 const PROBE_STAKE = 0.02 * SOL;
-const STAKE_CAP = 1.0 * SOL;
+const STAKE_CAP = 0.8 * SOL;
 const SURGE_STAKE_CAP = 2.0 * SOL;
 const EXPOSURE_CAP = 6 * SOL;
 const BUY_SLIPPAGE_BPS = 2_500;

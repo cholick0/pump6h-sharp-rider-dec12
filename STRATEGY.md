@@ -9,15 +9,15 @@ a paid place needs net PnL above holding cash, at least 20 coins with a
 
 ## Entry (all must hold)
 
-- Coin age 15-5000 slots; creator has not sold; coin not blacklisted;
+- Coin age 20-4000 slots; creator has not sold; coin not blacklisted;
   at most 2 entries per coin, 60-slot cooldown after an exit.
-- Proven demand: peak price >= 3x create price, current price still
-  >= 1.8x create, and price has pulled back 18-38% from the peak
+- Proven demand: peak price >= 3.2x create price, current price still
+  >= 1.8x create, and price has pulled back 20-35% from the peak
   (buy the dip of a proven runner, never the vertical top).
-- Liquidity: real SOL reserves between 4 and 90 SOL.
-- Fresh flow: net buy inflow >= 0.7 SOL over the last 6 slots, at least
-  4 distinct buyers over 25 slots, sell/buy volume ratio <= 0.55, and
-  the top buyer is at most 65% of buy volume (no single-wallet pumps).
+- Liquidity: real SOL reserves between 5 and 80 SOL.
+- Fresh flow: net buy inflow >= 0.8 SOL over the last 5 slots, at least
+  4 distinct buyers over 20 slots, sell/buy volume ratio <= 0.5, and
+  the top buyer is at most 60% of buy volume (no single-wallet pumps).
 - Candidates are ranked by inflow per unit of reserves; at most 4 main
   positions run at once (the 5th slot is kept for guardrail probes until
   22 round trips are banked).
@@ -27,7 +27,7 @@ a paid place needs net PnL above holding cash, at least 20 coins with a
 - First buy 0.15 SOL (never above 98% of the 1%-of-reserve order cap).
 - Pyramid +0.2 SOL per >=4% price step while 6-slot inflow stays
   positive, up to a 0.8 SOL stake cap — or 2.0 SOL when entry inflow was
-  >= 5 SOL/6 slots or reserves >= 25 SOL (surge coins get real size).
+  >= 5 SOL/5 slots or reserves >= 25 SOL (surge coins get real size).
 - Total exposure across positions and pending buys capped at 6 SOL.
 
 ## Exits
@@ -40,7 +40,8 @@ a paid place needs net PnL above holding cash, at least 20 coins with a
 - Blow-off trailing stop only: after a +300% peak, exit on a 40% fall
   from that peak. Tighter trails were rejected in local grading because
   eventual runners dip more than 25% mid-run.
-- Staleness: exit after 250 slots if not up 5%; time exit after 1200
+- Dead-position exit after 120 slots underwater; staleness exit after
+  200 slots if not up 5%; time exit after 1200
   slots unless up 30% (runners ride toward completion).
 - Failed sells re-arm the exit on the next batch; buy slippage cap
   2500 bps, sells uncapped so exits always fill.
