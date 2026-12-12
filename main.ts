@@ -207,7 +207,7 @@ await runBot({
       // Blow-off protection only: arms after a +300% peak, trails 40%.
       if (meta.peakPrice >= meta.entryPrice * 4 && coin.price <= meta.peakPrice * 0.6) { sellAll(false); continue; }
       const held = now - meta.entrySlot;
-      if (held > 250 && value < cost * 1.05) { sellAll(false); continue; } // stale
+      if (held > 200 && value < cost * 1.05) { sellAll(false); continue; } // stale
       if (held > 1200 && value < cost * 1.3) { sellAll(false); continue; } // time exit, runners exempt
 
       if (!meta.banked && value >= cost * 1.2 && room()) {
